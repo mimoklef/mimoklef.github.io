@@ -1,11 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+<defs>
+<radialGradient id="l"><stop stop-color="#fff6c2"/><stop offset=".45" stop-color="#ffd447" stop-opacity=".75"/><stop offset="1" stop-color="#ffc21f" stop-opacity="0"/></radialGradient>
+<clipPath id="h"><path d="M66 92C68 50 94 34 124 34C160 34 184 58 184 98C186 130 176 160 150 170C126 178 92 176 76 158C62 142 62 118 66 92Z"/></clipPath>
+</defs>
 <g stroke-linejoin="round" stroke-linecap="round">
-<path d="M16 122L70 104L130 122L184 104V170L130 188L70 170L16 188Z" fill="#f3e2bd"/>
-<path d="M70 104L130 122V188L70 170Z" fill="#dcc391"/>
-<path d="M18 160Q48 138 70 148T130 160T182 136" fill="none" stroke="#5fa9c9" stroke-width="9"/>
-<path d="M70 104V170M130 122V188" fill="none" stroke="#2a1d14" stroke-width="5"/>
-<path d="M16 122L70 104L130 122L184 104V170L130 188L70 170L16 188Z" fill="none" stroke="#2a1d14" stroke-width="10"/>
-<path d="M100 148C84 118 58 98 58 66A42 42 0 0 1 142 66C142 98 116 118 100 148Z" fill="#f5b731" stroke="#2a1d14" stroke-width="10"/>
-<path d="M100 38Q104 62 126 66Q104 70 100 94Q96 70 74 66Q96 62 100 38Z" fill="#fffbe8"/>
-<path d="M38 30L26 20M30 62H14M162 30L174 20M170 62H186" stroke="#f5b731" stroke-width="10"/>
+<!-- oreilles -->
+<path d="M74 80C48 66 20 78 16 106C12 134 28 152 40 150L42 162L56 150C70 146 78 130 80 112Z" fill="#a35c38" stroke="#1b0b08" stroke-width="9"/>
+<path d="M66 92C48 84 32 94 30 112C29 126 36 136 44 136C58 136 68 120 72 106Z" fill="#e3a981"/>
+<path d="M178 80C202 64 226 78 228 104C230 130 216 146 204 144L200 156L190 144C178 138 174 124 174 108Z" fill="#8a4b2f" stroke="#1b0b08" stroke-width="9"/>
+<!-- tete -->
+<path d="M66 92C68 50 94 34 124 34C160 34 184 58 184 98C186 130 176 160 150 170C126 178 92 176 76 158C62 142 62 118 66 92Z" fill="#c47a4c" stroke="#1b0b08" stroke-width="9"/>
+<path d="M184 60C196 120 176 176 130 180C166 150 170 100 160 40Z" fill="#a35c38" clip-path="url(#h)"/>
+<!-- touffe -->
+<path d="M72 84C64 52 84 24 116 22C110 14 112 6 118 4C124 14 134 16 146 18C142 12 146 8 152 8C156 20 172 28 180 46C186 58 186 70 182 80C176 72 170 68 162 66C162 76 156 84 150 88C146 76 140 70 130 68C128 80 118 90 108 94C106 84 104 78 98 74C90 74 78 78 72 84Z" fill="#7d4227" stroke="#1b0b08" stroke-width="8"/>
+<path d="M96 48C104 38 116 34 128 34" fill="none" stroke="#c47a4c" stroke-width="7"/>
+<!-- defense droite -->
+<path d="M150 150C168 152 176 166 172 184C166 190 158 186 158 180C158 170 152 166 142 166Z" fill="#fff0d2" stroke="#1b0b08" stroke-width="7"/>
+<!-- yeux -->
+<g stroke="#1b0b08">
+<path d="M76 108C82 100 100 98 110 106C112 122 106 132 94 132C82 132 76 122 76 108Z" fill="#fff6ea" stroke-width="4"/>
+<path d="M144 106C152 98 166 99 173 106C174 122 168 130 158 130C148 130 143 120 144 106Z" fill="#fff6ea" stroke-width="4"/>
+<path d="M72 108C82 99 100 97 113 105M141 105C150 97 166 97 176 106" fill="none" stroke-width="8"/></g>
+<path d="M92 101C100 99 106 102 109 106C111 120 105 127 99 126C91 125 89 110 92 101Z" fill="#1b0b08"/>
+<path d="M156 100C164 99 169 102 172 106C173 119 168 125 162 124C155 123 154 109 156 100Z" fill="#1b0b08"/>
+<circle cx="103" cy="110" r="3.500" fill="#fff"/><circle cx="166" cy="109" r="3.300" fill="#fff"/>
+<ellipse cx="83" cy="144" rx="11" ry="7" fill="#f08a78" opacity=".85"/>
+<!-- trompe -->
+<path d="M111 138C108 176 104 228 158 228C204 228 222 198 217 168L189 168C192 188 180 203 162 200C140 196 143 168 146 138" fill="#c47a4c"/>
+<path d="M112 112C116 104 138 104 143 112L147 142H110Z" fill="#c47a4c"/>
+<path d="M200 169H217C222 198 204 228 158 228C140 228 128 222 121 212C150 222 196 218 200 169Z" fill="#a35c38"/>
+<path d="M111 138C108 176 104 228 158 228C204 228 222 198 217 168L189 168C192 188 180 203 162 200C140 196 143 168 146 138" fill="none" stroke="#1b0b08" stroke-width="8"/>
+<path d="M118 120Q128 124 138 120M117 134Q128 139 140 134M118 152Q128 157 138 152M119 172Q130 175 137 170M126 194Q138 192 144 185" fill="none" stroke="#94532f" stroke-width="4"/>
+<!-- defense gauche -->
+<path d="M100 146C80 162 70 192 92 214C100 222 110 220 107 212C96 198 100 178 112 164Z" fill="#fff0d2" stroke="#1b0b08" stroke-width="8"/>
+<!-- lumiere -->
+<circle cx="202" cy="146" r="44" fill="url(#l)"/>
+<path d="M202 108Q207 137 234 143Q207 149 202 178Q197 149 170 143Q197 137 202 108Z" fill="#ffe26a" stroke="#1b0b08" stroke-width="6"/>
+<path d="M202 124Q205 140 218 143Q205 146 202 162Q199 146 186 143Q199 140 202 124Z" fill="#fffdf0"/>
 </g></svg>
