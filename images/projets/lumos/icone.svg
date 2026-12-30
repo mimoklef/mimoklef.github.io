@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+<g stroke-linejoin="round" stroke-linecap="round">
+<path d="M16 122L70 104L130 122L184 104V170L130 188L70 170L16 188Z" fill="#f3e2bd"/>
+<path d="M70 104L130 122V188L70 170Z" fill="#dcc391"/>
+<path d="M18 160Q48 138 70 148T130 160T182 136" fill="none" stroke="#5fa9c9" stroke-width="9"/>
+<path d="M70 104V170M130 122V188" fill="none" stroke="#2a1d14" stroke-width="5"/>
+<path d="M16 122L70 104L130 122L184 104V170L130 188L70 170L16 188Z" fill="none" stroke="#2a1d14" stroke-width="10"/>
+<path d="M100 148C84 118 58 98 58 66A42 42 0 0 1 142 66C142 98 116 118 100 148Z" fill="#f5b731" stroke="#2a1d14" stroke-width="10"/>
+<path d="M100 38Q104 62 126 66Q104 70 100 94Q96 70 74 66Q96 62 100 38Z" fill="#fffbe8"/>
+<path d="M38 30L26 20M30 62H14M162 30L174 20M170 62H186" stroke="#f5b731" stroke-width="10"/>
+</g></svg>
