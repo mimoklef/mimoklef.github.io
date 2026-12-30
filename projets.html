@@ -687,6 +687,82 @@
               box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
             }
 
+            #content .pinned-cluster.lumos-cluster {
+              padding: 16px 12px 10px;
+            }
+
+            #content .pinned-cluster.lumos-cluster::before {
+              content: "";
+              position: absolute;
+              inset: 0;
+              background: url("images/projets/lumos/fond.webp") center/cover no-repeat;
+              opacity: 0.18;
+              border-radius: 12px;
+              z-index: 0;
+              pointer-events: none;
+            }
+
+            #content .lumos-cluster .project-summary {
+              max-width: 900px;
+            }
+
+            #content .lumos-banner {
+              display: block;
+              max-width: 1000px;
+              margin: 18px auto 0;
+            }
+
+            #content .lumos-banner img {
+              display: block;
+              width: 100%;
+              height: auto;
+              border-radius: 10px;
+              box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+            }
+
+            /* Cartes postales animées : même hauteur, largeur selon leur format */
+            #content .lumos-postcards {
+              display: flex;
+              gap: 20px;
+              max-width: 940px;
+              margin: 26px auto 24px;
+            }
+
+            #content .lumos-postcard {
+              flex: var(--ratio) 1 0;
+              min-width: 0;
+              margin: 0;
+              padding: 7px 7px 0;
+              background: #fffdf7;
+              box-shadow: 0 8px 18px rgba(0, 0, 0, 0.26);
+              transform: rotate(var(--r));
+              transition: transform 0.22s ease;
+            }
+
+            #content .lumos-postcard:hover {
+              transform: rotate(0deg) scale(1.03);
+              z-index: 2;
+            }
+
+            #content .lumos-postcard video {
+              display: block;
+              width: 100%;
+              aspect-ratio: var(--ratio);
+              object-fit: cover;
+            }
+
+            #content .lumos-postcard figcaption,
+            #content .lumos-postcard figcaption span {
+              color: #4b4138 !important;
+            }
+
+            #content .lumos-postcard figcaption {
+              padding: 7px 2px 8px;
+              font-size: 0.8rem;
+              line-height: 1.3;
+              text-align: center;
+            }
+
             #content .projects-note {
               margin-top: 30px;
               padding: 14px 16px;
@@ -840,6 +916,20 @@
 
               #content .project-outside-gallery.cards-gallery img {
                 border-radius: 8px;
+              }
+
+              #content .lumos-postcards {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px;
+              }
+
+              #content .lumos-postcard {
+                flex: 0 0 94%;
+              }
+
+              #content .lumos-postcard.portrait {
+                flex-basis: 62%;
               }
 
               #content .project-outside-gallery.codeami-gallery .ca-shot-1,
@@ -1030,6 +1120,44 @@
                     <div class="project-shot">
                       <img src="images/projets/saveurs/acide-couleur.webp" alt="L'Harmonie des saveurs - carte couleur Acide" width="620" height="874" loading="lazy">
                     </div>
+                  </div>
+                </div>
+
+                <div class="pinned-cluster lumos-cluster">
+                  <article class="project-card pinned-project pinned-text-card hero">
+                    <div class="project-layout">
+                      <div>
+                        <div class="project-head">
+                          <div class="project-brand">
+                            <h3>Lumos Culturae</h3>
+                          </div>
+                          <span class="project-year">2026</span>
+                        </div>
+                        <p class="project-summary fr">Site de médiation culturelle réalisé en équipe lors d'un hackathon avec l'école, pour rendre ludique l'histoire de Montbéliard. On y a répertorié plein de vieilles cartes postales, replacées à leur emplacement sur la carte. Une frise chronologique fait voyager de 1716 à aujourd'hui : selon l'époque, le fond de carte change, tout comme les «&nbsp;mémoires&nbsp;» à découvrir (lieux d'intérêt, événements historiques...).</p>
+                        <p class="project-summary eng">A cultural outreach website built as a team during a school hackathon, to make the history of Montbéliard (France) fun to explore. We catalogued plenty of old postcards and put them back where they belong on the map. A timeline takes you from 1716 to today: the base map changes with the era, and so do the "memories" to discover (places of interest, historical events...).</p>
+                        <p class="project-summary fr">Des quiz permettent de collectionner ces mémoires, et certaines cartes postales reprennent vie en vidéo grâce à l'IA.</p>
+                        <p class="project-summary eng">Quizzes let you collect these memories, and some postcards come back to life as AI-generated videos.</p>
+                        <p class="project-stack">UX design, Gamification, JavaScript, MapLibre GL, Teamwork</p>
+                      </div>
+                    </div>
+                  </article>
+                  <picture class="lumos-banner">
+                    <source media="(max-width: 640px)" srcset="images/projets/lumos/carre.webp" width="800" height="800">
+                    <img src="images/projets/lumos/banniere.webp" alt="Lumos Culturae - Trois siècles de Montbéliard sur une carte, de Cassini au plan IGN actuel" width="1600" height="900" loading="lazy">
+                  </picture>
+                  <div class="lumos-postcards" data-project="lumos-culturae">
+                    <figure class="lumos-postcard" style="--ratio: 1.778; --r: -1.5deg;">
+                      <video src="images/projets/lumos/gare.mp4" poster="images/projets/lumos/gare.webp" autoplay muted loop playsinline preload="metadata" aria-label="La gare, vers 1908"></video>
+                      <figcaption><span class="fr">La gare, vers 1908</span><span class="eng">The train station, circa 1908</span></figcaption>
+                    </figure>
+                    <figure class="lumos-postcard portrait" style="--ratio: 0.652; --r: 1.2deg;">
+                      <video src="images/projets/lumos/mammouth.mp4" poster="images/projets/lumos/mammouth.webp" autoplay muted loop playsinline preload="metadata" aria-label="Le Mammouth, 1911"></video>
+                      <figcaption><span class="fr">Le Mammouth, 1911</span><span class="eng">The Mammoth, 1911</span></figcaption>
+                    </figure>
+                    <figure class="lumos-postcard" style="--ratio: 1.568; --r: -0.8deg;">
+                      <video src="images/projets/lumos/passerelle.mp4" poster="images/projets/lumos/passerelle.webp" autoplay muted loop playsinline preload="metadata" aria-label="La passerelle de l'Allan, 1912"></video>
+                      <figcaption><span class="fr">La passerelle de l'Allan, 1912</span><span class="eng">The Allan footbridge, 1912</span></figcaption>
+                    </figure>
                   </div>
                 </div>
 
