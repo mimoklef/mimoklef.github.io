@@ -626,6 +626,67 @@
               grid-template-columns: repeat(4, minmax(0, 1fr));
             }
 
+            #content .pinned-cluster.saveurs-cluster {
+              padding: 16px 12px 10px;
+            }
+
+            #content .pinned-cluster.saveurs-cluster::before {
+              content: "";
+              position: absolute;
+              inset: 0;
+              background: url("images/projets/saveurs/dos.webp") center/cover no-repeat;
+              opacity: 0.2;
+              border-radius: 12px;
+              z-index: 0;
+              pointer-events: none;
+            }
+
+            #content .saveurs-cluster .project-summary {
+              max-width: 900px;
+            }
+
+            /* Cartes en éventail, comme une main de jeu */
+            #content .project-outside-gallery.cards-gallery {
+              grid-template-columns: repeat(6, minmax(0, 1fr));
+              gap: 0;
+              max-width: 1060px;
+              margin: 34px auto 64px;
+              padding: 0 5%;
+            }
+
+            #content .project-outside-gallery.cards-gallery .project-shot {
+              --r: 0deg;
+              --y: 0px;
+              position: relative;
+              width: 126%;
+              margin-left: -13%;
+              transform: translateY(var(--y)) rotate(var(--r));
+              transition: transform 0.22s ease;
+            }
+
+            #content .project-outside-gallery.cards-gallery .project-shot:nth-child(1) { --r: -12deg; --y: 42px; }
+            #content .project-outside-gallery.cards-gallery .project-shot:nth-child(2) { --r: -7deg; --y: 14px; }
+            #content .project-outside-gallery.cards-gallery .project-shot:nth-child(3) { --r: -2.5deg; --y: 0px; }
+            #content .project-outside-gallery.cards-gallery .project-shot:nth-child(4) { --r: 2.5deg; --y: 0px; }
+            #content .project-outside-gallery.cards-gallery .project-shot:nth-child(5) { --r: 7deg; --y: 14px; }
+            #content .project-outside-gallery.cards-gallery .project-shot:nth-child(6) { --r: 12deg; --y: 42px; }
+
+            #content .project-outside-gallery.cards-gallery .project-shot:hover {
+              transform: translateY(calc(var(--y) - 16px)) rotate(var(--r)) scale(1.05);
+              z-index: 2;
+            }
+
+            #content .project-outside-gallery.cards-gallery img {
+              display: block;
+              height: auto;
+              min-height: 0;
+              aspect-ratio: 620 / 874;
+              border: 0;
+              border-radius: 12px;
+              background: none;
+              box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+            }
+
             #content .projects-note {
               margin-top: 30px;
               padding: 14px 16px;
@@ -764,6 +825,21 @@
               #content .project-outside-gallery.codeami-gallery,
               #content .project-outside-gallery.tandem-gallery {
                 grid-template-columns: 1fr;
+              }
+
+              #content .project-outside-gallery.cards-gallery {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                row-gap: 26px;
+                margin: 24px 0 34px;
+                padding: 0 8%;
+              }
+
+              #content .project-outside-gallery.cards-gallery .project-shot:nth-child(3n + 1) { --r: -8deg; --y: 12px; }
+              #content .project-outside-gallery.cards-gallery .project-shot:nth-child(3n + 2) { --r: 0deg; --y: 0px; }
+              #content .project-outside-gallery.cards-gallery .project-shot:nth-child(3n + 3) { --r: 8deg; --y: 12px; }
+
+              #content .project-outside-gallery.cards-gallery img {
+                border-radius: 8px;
               }
 
               #content .project-outside-gallery.codeami-gallery .ca-shot-1,
@@ -915,6 +991,44 @@
                     </div>
                     <div class="project-shot td-shot-2">
                       <img src="images/projets/tandem_activites.png" alt="Tandem activities" loading="lazy">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pinned-cluster saveurs-cluster">
+                  <article class="project-card pinned-project pinned-text-card hero">
+                    <div class="project-layout">
+                      <div>
+                        <div class="project-head">
+                          <div class="project-brand">
+                            <h3>L'Harmonie des saveurs</h3>
+                          </div>
+                          <span class="project-year">2026</span>
+                        </div>
+                        <p class="project-summary fr">Jeu de cartes créé en équipe pour la Fête de la science, à laquelle on a participé avec l'école, sur le thème de l'année : les saveurs. Chaque joueur reçoit une saveur secrète et doit réunir un maximum de cartes qui lui correspondent, en associant formes et couleurs aux goûts.</p>
+                        <p class="project-summary eng">A card game created as a team for the Fête de la science (France's national science festival), which we took part in with our school, on this year's theme: flavors. Each player gets a secret flavor and has to collect as many matching cards as possible, by associating shapes and colors with tastes.</p>
+                        <p class="project-stack">Game design, Card design, Teamwork</p>
+                      </div>
+                    </div>
+                  </article>
+                  <div class="project-outside-gallery cards-gallery" data-project="harmonie-des-saveurs">
+                    <div class="project-shot">
+                      <img src="images/projets/saveurs/dos.webp" alt="L'Harmonie des saveurs - dos des cartes" width="620" height="874" loading="lazy">
+                    </div>
+                    <div class="project-shot">
+                      <img src="images/projets/saveurs/sucre-fleur.webp" alt="L'Harmonie des saveurs - carte forme Sucré, fleur" width="620" height="874" loading="lazy">
+                    </div>
+                    <div class="project-shot">
+                      <img src="images/projets/saveurs/sucre-spirale.webp" alt="L'Harmonie des saveurs - carte forme Sucré, spirale" width="620" height="874" loading="lazy">
+                    </div>
+                    <div class="project-shot">
+                      <img src="images/projets/saveurs/sucre-couleur.webp" alt="L'Harmonie des saveurs - carte couleur Sucré" width="620" height="874" loading="lazy">
+                    </div>
+                    <div class="project-shot">
+                      <img src="images/projets/saveurs/acide-etoile.webp" alt="L'Harmonie des saveurs - carte forme Acide, étoile" width="620" height="874" loading="lazy">
+                    </div>
+                    <div class="project-shot">
+                      <img src="images/projets/saveurs/acide-couleur.webp" alt="L'Harmonie des saveurs - carte couleur Acide" width="620" height="874" loading="lazy">
                     </div>
                   </div>
                 </div>
