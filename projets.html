@@ -1112,10 +1112,20 @@
               #content .epicery-cluster .device-laptop { width: 86%; }
               #content .epicery-cluster .device-phone { width: 48%; margin-left: -34%; }
 
-              #content .tandem-cluster .device-stage { flex-direction: column; padding: 20px 0 26px; }
-              #content .tandem-cluster .device-laptop { width: 100%; }
-              #content .tandem-cluster .device-chat { width: 78%; margin: -10px 0 0; }
-              #content .tandem-cluster .device-phones { display: none; }
+              #content .tandem-cluster .device-stage { flex-direction: column; padding: 0 0 26px; }
+              #content .tandem-cluster .device-laptop { width: 112%; max-width: none; margin-top: -24%; position: relative; z-index: 1; }
+              #content .tandem-cluster .device-chat { width: 78%; margin: -10px 0 0; z-index: 2; }
+              /* Haut de l'image caché sous la carte, bas caché derrière l'ordinateur */
+              #content .tandem-cluster .device-phones,
+              #content .tandem-cluster .device-phones:hover {
+                position: relative;
+                inset: auto;
+                order: -1;
+                width: 78%;
+                height: auto;
+                margin: -24px 0 0;
+                transform: none;
+              }
 
               #content .game-poster-cta {
                 bottom: 12px;
