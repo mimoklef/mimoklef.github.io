@@ -1158,6 +1158,42 @@
                 flex-basis: 62%;
               }
 
+              /* Carrousel sans fin (js/lumos_carousel.js) */
+              #content .lumos-postcards.is-carousel {
+                position: relative;
+                flex-wrap: nowrap;
+                justify-content: flex-start;
+                align-items: center;
+                gap: 18px;
+                margin: 10px 0 8px;
+                padding: 16px 0 20px;
+                overflow: hidden;
+                touch-action: pan-y;
+                user-select: none;
+                -webkit-user-select: none;
+                cursor: grab;
+              }
+
+              #content .is-carousel .lumos-postcard {
+                flex-basis: 78%;
+              }
+
+              #content .is-carousel .lumos-postcard.portrait {
+                flex-basis: 50%;
+              }
+
+              #content .is-carousel .lumos-postcard,
+              #content .is-carousel .lumos-postcard:hover {
+                z-index: auto;
+                transform: translateX(var(--x, 0px)) rotate(var(--r));
+                transition: none;
+                will-change: transform;
+              }
+
+              #content .is-carousel .lumos-postcard video {
+                pointer-events: none;
+              }
+
             }
           </style>
 
@@ -1465,6 +1501,7 @@
 
       <script src="js/main.js"></script>
       <script src="js/starpig_looping.js"></script>
+      <script src="js/lumos_carousel.js"></script>
 
     </div>
 
