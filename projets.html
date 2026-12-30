@@ -389,6 +389,46 @@
               --panel: radial-gradient(rgba(120, 60, 10, 0.2) 1.5px, transparent 2px) 0 0 / 16px 16px, linear-gradient(135deg, #ffb347, #ff8a3c);
             }
 
+            #content .starpig-stage {
+              position: relative;
+            }
+
+            #content .starpig-sky {
+              position: absolute;
+              inset: 0;
+              z-index: 2;
+              overflow: hidden;
+              pointer-events: none;
+            }
+
+            #content .starpig-plane {
+              position: absolute;
+              top: 0;
+              left: 0;
+              width: var(--plane, 84px);
+              height: auto;
+              visibility: hidden;
+              will-change: transform;
+              filter: drop-shadow(0 8px 6px rgba(0, 0, 0, 0.35));
+            }
+
+            #content .starpig-smoke {
+              position: absolute;
+              width: 16px;
+              height: 16px;
+              margin: -8px 0 0 -8px;
+              border-radius: 50%;
+              background: rgba(255, 255, 255, 0.85);
+              animation: starpig-puff 1.3s ease-out forwards;
+            }
+
+            @keyframes starpig-puff {
+              to {
+                opacity: 0;
+                transform: scale(2.4);
+              }
+            }
+
             #content .starpig-shots {
               display: grid;
               grid-template-columns: repeat(12, 1fr);
@@ -1345,10 +1385,15 @@
                       </div>
                     </div>
                   </article>
+                  <div class="starpig-stage">
                   <div class="starpig-shots">
                     <img src="images/projets/starpig/mer.webp" alt="Starpig, survol de la mer" width="1137" height="585" loading="lazy">
                     <img src="images/projets/starpig/vol.webp" alt="Starpig, l'avion rouge en plein vol" width="786" height="500" loading="lazy">
                     <img src="images/projets/starpig/combat.webp" alt="Starpig, combat aérien" width="1245" height="514" loading="lazy">
+                  </div>
+                    <div class="starpig-sky" aria-hidden="true">
+                      <img class="starpig-plane" src="images/projets/starpig/avion.webp" alt="">
+                    </div>
                   </div>
                 </div>
 
@@ -1419,6 +1464,7 @@
       <script src="js/jquery.mousewheel.min.js"></script>
 
       <script src="js/main.js"></script>
+      <script src="js/starpig_looping.js"></script>
 
     </div>
 
