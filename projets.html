@@ -318,7 +318,7 @@
               color: #2f2622;
               font-weight: 700;
               position: absolute;
-              top: 8px;
+              top: -6px;
               right: 10px;
               padding: 7px 12px;
               border-radius: 999px;
@@ -428,44 +428,6 @@
               align-items: start;
             }
 
-            #content .project-outside-gallery.project-outside-gallery-3 {
-              grid-template-columns: repeat(3, minmax(0, 1fr));
-            }
-
-            #content .project-outside-gallery.project-outside-gallery-4 {
-              grid-template-columns: repeat(4, minmax(0, 1fr));
-            }
-
-            #content .project-outside-gallery.codeami-gallery {
-              grid-template-columns: repeat(2, minmax(0, 1fr));
-              gap: 14px;
-            }
-
-            #content .project-outside-gallery.codeami-gallery .ca-shot-1 {
-              grid-column: 1 / span 1;
-            }
-
-            #content .project-outside-gallery.codeami-gallery .ca-shot-2 {
-              grid-column: 2 / span 1;
-              margin-top: 18px;
-            }
-
-            #content .project-outside-gallery.codeami-gallery .ca-shot-3 {
-              grid-column: 1 / span 2;
-              margin-top: 6px;
-              max-width: 82%;
-              justify-self: center;
-            }
-
-            #content .project-outside-gallery.tandem-gallery {
-              grid-template-columns: repeat(2, minmax(0, 1fr));
-              gap: 14px;
-            }
-
-            #content .project-outside-gallery.tandem-gallery .td-shot-1 {
-              grid-column: auto;
-            }
-
             #content .project-shot {
               display: block;
               cursor: default;
@@ -496,29 +458,9 @@
               transition: transform 0.16s ease, box-shadow 0.16s ease;
             }
 
-            #content .project-outside-gallery.codeami-gallery img {
-              min-height: 280px;
-            }
-
-            #content .project-outside-gallery.tandem-gallery img {
-              min-height: 300px;
-            }
-
             #content .pinned-text-card {
-              grid-column: span 8;
+              grid-column: 1 / -1;
               margin-bottom: 10px;
-            }
-
-            #content .pinned-text-card.compact-right {
-              justify-self: end;
-            }
-
-            #content .pinned-text-card.mini {
-              grid-column: span 7;
-            }
-
-            #content .pinned-text-card.hero {
-              grid-column: span 9;
             }
 
             #content .pinned-cluster {
@@ -531,73 +473,6 @@
             #content .pinned-cluster > * {
               position: relative;
               z-index: 1;
-            }
-
-            #content .pinned-cluster.codeami-cluster::before {
-              content: "";
-              position: absolute;
-              inset: 0;
-              background: url("images/projets/codeami_bg.png") center/cover no-repeat;
-              opacity: 0.14;
-              border-radius: 12px;
-              z-index: 0;
-              pointer-events: none;
-            }
-
-            #content .pinned-cluster.codeami-cluster {
-              padding: 16px 12px 10px;
-            }
-
-            #content .pinned-cluster.minutes-cluster {
-              padding: 16px 12px 10px;
-            }
-
-            #content .pinned-cluster.minutes-cluster::before {
-              content: "";
-              position: absolute;
-              inset: 0;
-              background: url("images/15minutes.png") center/cover no-repeat;
-              opacity: 0.16;
-              border-radius: 12px;
-              z-index: 0;
-              pointer-events: none;
-            }
-
-            #content .project-outside-gallery.minutes-gallery {
-              grid-template-columns: minmax(0, 1fr);
-            }
-
-            #content .project-outside-gallery.minutes-gallery .project-shot {
-              transform: none;
-              cursor: pointer;
-              width: 100%;
-              max-width: 900px;
-              justify-self: center;
-            }
-
-            #content .project-outside-gallery.minutes-gallery img {
-              display: block;
-              height: auto;
-              min-height: 0;
-              aspect-ratio: auto;
-            }
-
-            #content .pinned-cluster.tandem-cluster {
-              padding-right: min(30%, 340px);
-              min-height: 520px;
-            }
-
-            #content .pinned-cluster.tandem-cluster::after {
-              content: "";
-              position: absolute;
-              top: 0;
-              right: 0;
-              height: 100%;
-              width: min(30%, 340px);
-              background: url("images/projets/tandem_bg.png") center/cover no-repeat;
-              opacity: 1;
-              border-radius: 12px;
-              z-index: 0;
             }
 
             #content .project-media-side .project-gallery.one-col {
@@ -616,6 +491,141 @@
               grid-template-columns: repeat(4, minmax(0, 1fr));
             }
 
+            #content .pinned-cluster .project-summary {
+              max-width: 900px;
+            }
+
+            /* Panneaux de couleur + maquettes détourées */
+            #content .pinned-cluster.showcase {
+              padding: 16px 12px 0;
+              border-radius: 12px;
+              background: var(--panel);
+              overflow: hidden;
+            }
+
+            #content .showcase.minutes-cluster {
+              --panel: linear-gradient(rgba(255, 246, 226, 0.6), rgba(255, 246, 226, 0.6)), url("images/projets/15minutes-fond.webp") center/cover no-repeat;
+              padding-bottom: 22px;
+            }
+
+            #content .showcase.codeami-cluster {
+              --panel: linear-gradient(135deg, #ffd9e4 0%, #d9ecff 60%, #c3e2fb 100%);
+            }
+
+            #content .showcase.yourcodex-cluster {
+              --panel: linear-gradient(135deg, #10233f 0%, #1f4e8c 65%, #3f7fc4 100%);
+            }
+
+            #content .showcase.epicery-cluster {
+              --panel: linear-gradient(135deg, #0d4434 0%, #1c7a58 70%, #39a37a 100%);
+            }
+
+            #content .showcase.tandem-cluster {
+              --panel: linear-gradient(135deg, #f3e2bd 0%, #cfe3e6 55%, #a5cbd5 100%);
+            }
+
+            html.theme-dark #content .showcase.minutes-cluster {
+              --panel: linear-gradient(rgba(16, 20, 18, 0.62), rgba(16, 20, 18, 0.62)), url("images/projets/15minutes-fond.webp") center/cover no-repeat;
+            }
+
+            html.theme-dark #content .showcase.codeami-cluster {
+              --panel: linear-gradient(135deg, #5a3444 0%, #2f4a66 60%, #294560 100%);
+            }
+
+            html.theme-dark #content .showcase.tandem-cluster {
+              --panel: linear-gradient(135deg, #5b4d31 0%, #3c5459 55%, #2f5360 100%);
+            }
+
+            #content .device-stage {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              max-width: 1120px;
+              margin: 0 auto;
+              padding: 26px 0 34px;
+            }
+
+            #content .device-stage img {
+              display: block;
+              height: auto;
+              min-width: 0;
+              filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.28));
+              transition: transform 0.3s ease;
+            }
+
+            #content .device-stage img:hover {
+              transform: translateY(-8px);
+            }
+
+            #content .codeami-cluster .device-phones { width: 44%; position: relative; z-index: 1; }
+            #content .codeami-cluster .device-laptop { width: 64%; margin-left: -8%; }
+
+            #content .device-wall {
+              display: block;
+              width: calc(100% + 24px);
+              max-width: none;
+              margin: 0 -12px;
+              aspect-ratio: 16 / 6;
+              object-fit: cover;
+              -webkit-mask-image: linear-gradient(transparent, #000 22%);
+              mask-image: linear-gradient(transparent, #000 22%);
+            }
+
+            #content .yourcodex-cluster .device-laptop { width: 58%; }
+            #content .yourcodex-cluster .device-laptop:first-child { margin-bottom: 90px; }
+            #content .yourcodex-cluster .device-laptop:last-child { margin: 90px 0 0 -12%; position: relative; z-index: 1; }
+
+            #content .epicery-cluster .device-laptop { width: 74%; }
+            #content .epicery-cluster .device-phone { width: 38%; margin: 60px 0 0 -18%; position: relative; z-index: 1; }
+
+            #content .tandem-cluster .device-laptop { width: 62%; }
+            #content .tandem-cluster .device-chat { width: 36%; margin: 170px 0 0 -14%; position: relative; z-index: 1; border-radius: 12px; }
+            #content .tandem-cluster .device-phones { width: 27%; margin: -26px 0 -34px 2%; -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+
+            /* 15 Minutes : l'affiche entière mène au jeu */
+            #content .game-poster {
+              position: relative;
+              z-index: 1;
+              display: block;
+              max-width: 1000px;
+              margin: 14px auto 0;
+              border-radius: 12px;
+              overflow: hidden;
+              box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+            }
+
+            #content .game-poster img {
+              display: block;
+              width: 100%;
+              height: auto;
+              transition: transform 0.4s ease;
+            }
+
+            #content .game-poster:hover img,
+            #content .game-poster:focus-visible img {
+              transform: scale(1.03);
+            }
+
+            #content .game-poster-cta {
+              position: absolute;
+              left: 24px;
+              bottom: 24px;
+              padding: 14px 24px;
+              border-radius: 999px;
+              background: #fff8ee;
+              color: #1f1b18 !important;
+              font-weight: 700;
+              box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+            }
+
+            #content .game-poster-cta span {
+              color: #1f1b18 !important;
+            }
+
+            #content .project-gallery.fill img {
+              object-fit: cover;
+            }
+
             #content .pinned-cluster.saveurs-cluster {
               padding: 16px 12px 10px;
             }
@@ -629,10 +639,6 @@
               border-radius: 12px;
               z-index: 0;
               pointer-events: none;
-            }
-
-            #content .saveurs-cluster .project-summary {
-              max-width: 900px;
             }
 
             /* Cartes en éventail, comme une main de jeu */
@@ -690,10 +696,6 @@
               border-radius: 12px;
               z-index: 0;
               pointer-events: none;
-            }
-
-            #content .lumos-cluster .project-summary {
-              max-width: 900px;
             }
 
             #content .lumos-banner {
@@ -804,42 +806,22 @@
               color: #ffd2bf;
             }
 
-            html.theme-dark #content .pinned-cluster.codeami-cluster::before {
-              opacity: 0.2;
-            }
-
-            html.theme-dark #content .pinned-cluster.tandem-cluster::after {
-              opacity: 1;
-            }
-
             @media (max-width: 992px) {
               #content .project-card,
               #content .project-card.wide {
                 grid-column: span 12;
               }
 
-              #content .pinned-text-card,
-              #content .pinned-text-card.mini {
+              #content .pinned-text-card {
                 grid-column: span 12;
                 justify-self: auto;
-              }
-
-              #content .pinned-cluster.tandem-cluster {
-                padding-right: 0;
-                min-height: 0;
-              }
-
-              #content .pinned-cluster.tandem-cluster::after {
-                display: none;
               }
 
               #content .project-card.pinned-project .project-layout {
                 grid-template-columns: 1fr;
               }
 
-              #content .project-outside-gallery,
-              #content .project-outside-gallery.project-outside-gallery-3,
-              #content .project-outside-gallery.project-outside-gallery-4 {
+              #content .project-outside-gallery {
                 grid-template-columns: 1fr;
                 margin: 8px 0 18px;
               }
@@ -881,12 +863,40 @@
                 grid-template-columns: 1fr;
               }
 
-              #content .project-outside-gallery,
-              #content .project-outside-gallery.project-outside-gallery-3,
-              #content .project-outside-gallery.project-outside-gallery-4,
-              #content .project-outside-gallery.codeami-gallery,
-              #content .project-outside-gallery.tandem-gallery {
+              #content .project-outside-gallery {
                 grid-template-columns: 1fr;
+              }
+
+              #content .project-brand {
+                flex-wrap: wrap;
+              }
+
+              #content .codeami-cluster .device-stage,
+              #content .yourcodex-cluster .device-stage {
+                flex-direction: column;
+              }
+
+              #content .codeami-cluster .device-phones { width: 84%; }
+              #content .codeami-cluster .device-laptop { width: 106%; margin: 10px 0 0; }
+              #content .device-wall { aspect-ratio: 4 / 3; }
+
+              #content .yourcodex-cluster .device-laptop { width: 100%; }
+              #content .yourcodex-cluster .device-laptop:first-child { margin-bottom: 0; }
+              #content .yourcodex-cluster .device-laptop:last-child { margin: 14px 0 0; }
+
+              #content .epicery-cluster .device-laptop { width: 86%; }
+              #content .epicery-cluster .device-phone { width: 48%; margin-left: -34%; }
+
+              #content .tandem-cluster .device-stage { flex-wrap: wrap; padding-bottom: 0; }
+              #content .tandem-cluster .device-laptop { width: 100%; }
+              #content .tandem-cluster .device-chat { width: 78%; margin: -10px 0 20px; }
+              #content .tandem-cluster .device-phones { width: 78%; margin: 0; }
+
+              #content .game-poster-cta {
+                left: 12px;
+                bottom: 12px;
+                padding: 9px 16px;
+                font-size: 0.86rem;
               }
 
               #content .project-outside-gallery.cards-gallery {
@@ -918,14 +928,6 @@
                 flex-basis: 62%;
               }
 
-              #content .project-outside-gallery.codeami-gallery .ca-shot-1,
-              #content .project-outside-gallery.codeami-gallery .ca-shot-2,
-              #content .project-outside-gallery.codeami-gallery .ca-shot-3 {
-                grid-column: auto;
-                margin-top: 0;
-                max-width: none;
-                justify-self: stretch;
-              }
             }
           </style>
 
@@ -941,7 +943,7 @@
               <div class="projects-grid">
 
                 <div class="pinned-cluster lumos-cluster">
-                  <article class="project-card pinned-project pinned-text-card hero">
+                  <article class="project-card pinned-project pinned-text-card">
                     <div class="project-layout">
                       <div>
                         <div class="project-head">
@@ -978,7 +980,7 @@
                 </div>
 
                 <div class="pinned-cluster saveurs-cluster">
-                  <article class="project-card pinned-project pinned-text-card hero">
+                  <article class="project-card pinned-project pinned-text-card">
                     <div class="project-layout">
                       <div>
                         <div class="project-head">
@@ -1014,8 +1016,8 @@
                   </div>
                 </div>
 
-                <div class="pinned-cluster minutes-cluster">
-                  <article class="project-card pinned-project pinned-text-card hero">
+                <div class="pinned-cluster showcase minutes-cluster">
+                  <article class="project-card pinned-project pinned-text-card">
                     <div class="project-layout">
                       <div>
                         <div class="project-head">
@@ -1026,20 +1028,17 @@
                         </div>
                         <p class="project-summary fr">La légende raconte qu'après 15 minutes de retard d'un professeur, les élèves sont libres de partir. Viens voir si c'est vrai dans ce jeu que j'ai réalisé dans le cadre d'un projet scolaire.</p>
                         <p class="project-summary eng">Legend has it that if a teacher is 15 minutes late, students are free to leave. Come find out if it's true in this game I created for a school project.</p>
-                        <p class="project-summary fr"><a href="https://mimobkf.itch.io/15-minutes" target="_blank" rel="noopener noreferrer">Découvrir le jeu sur itch.io ↗</a></p>
-                        <p class="project-summary eng"><a href="https://mimobkf.itch.io/15-minutes" target="_blank" rel="noopener noreferrer">Discover the game on itch.io ↗</a></p>
                       </div>
                     </div>
                   </article>
-                  <div class="project-outside-gallery minutes-gallery" data-project="15-minutes">
-                    <a class="project-shot" href="https://mimobkf.itch.io/15-minutes" target="_blank" rel="noopener noreferrer">
-                      <img src="images/15minutes1.png" alt="15 Minutes - visual novel" width="630" height="500" loading="lazy">
-                    </a>
-                  </div>
+                  <a class="game-poster" href="https://mimobkf.itch.io/15-minutes" target="_blank" rel="noopener noreferrer">
+                    <img src="images/projets/15minutes-hero.webp" alt="15 Minutes - visual novel" width="1600" height="900" loading="lazy">
+                    <span class="game-poster-cta"><span class="fr">▶ Découvrir le jeu</span><span class="eng">▶ Discover the game</span></span>
+                  </a>
                 </div>
 
-                <div class="pinned-cluster codeami-cluster">
-                  <article class="project-card pinned-project pinned-text-card hero">
+                <div class="pinned-cluster showcase codeami-cluster">
+                  <article class="project-card pinned-project pinned-text-card">
                     <div class="project-layout">
                       <div>
                         <div class="project-head">
@@ -1054,69 +1053,59 @@
                       </div>
                     </div>
                   </article>
-                  <div class="project-outside-gallery codeami-gallery" data-project="codeami">
-                    <div class="project-shot ca-shot-1">
-                      <img src="images/projets/codeami_title.png" alt="CodeAmi background screen" loading="lazy">
-                    </div>
-                    <div class="project-shot ca-shot-2">
-                      <img src="images/projets/codami_partie.png" alt="CodeAmi interface detail" loading="lazy">
-                    </div>
-                    <div class="project-shot ca-shot-3">
-                      <img src="images/projets/codeami_bg.png" alt="CodeAmi branding" loading="lazy">
-                    </div>
+                  <div class="device-stage">
+                    <img class="device-phones" src="images/projets/codeami_title.png" alt="CodeAmi sur téléphone" width="991" height="871" loading="lazy">
+                    <img class="device-laptop" src="images/projets/codami_partie.png" alt="CodeAmi, les parties sur ordinateur" width="1366" height="768" loading="lazy">
                   </div>
+                  <img class="device-wall" src="images/projets/codeami_bg.png" alt="Écrans mobiles de CodeAmi" width="1366" height="768" loading="lazy">
                 </div>
 
-                <article class="project-card pinned-project pinned-text-card compact-right">
-                  <div class="project-layout">
-                    <div>
-                      <div class="project-head">
-                        <div class="project-brand">
-                          <img class="project-brand-logo" src="images/yourcodex.png" alt="YourCodex logo" loading="lazy">
-                          <h3>YourCodex</h3>
+                <div class="pinned-cluster showcase yourcodex-cluster">
+                  <article class="project-card pinned-project pinned-text-card">
+                    <div class="project-layout">
+                      <div>
+                        <div class="project-head">
+                          <div class="project-brand">
+                            <img class="project-brand-logo" src="images/yourcodex.png" alt="YourCodex logo" loading="lazy">
+                            <h3>YourCodex</h3>
+                          </div>
+                          <span class="project-year">2024-2026</span>
                         </div>
-                        <span class="project-year">2024-2026</span>
+                        <p class="project-summary fr">Plusieurs missions pour différents clients : échanger avec eux, comprendre leurs besoins et concevoir des applications web qui y répondent.</p>
+                        <p class="project-summary eng">Several missions for different clients: talking with them, understanding their needs, and designing web applications that meet them.</p>
                       </div>
-                      <p class="project-summary fr">Plusieurs missions pour différents clients : échanger avec eux, comprendre leurs besoins et concevoir des applications web qui y répondent.</p>
-                      <p class="project-summary eng">Several missions for different clients: talking with them, understanding their needs, and designing web applications that meet them.</p>
                     </div>
-                  </div>
-                </article>
-                <div class="project-outside-gallery" data-project="yourcodex">
-                  <div class="project-shot">
-                    <img src="images/projets/yourcodex1.png" alt="YourCodex project visual 1" loading="lazy">
-                  </div>
-                  <div class="project-shot">
-                    <img src="images/projets/yourcodex2.png" alt="YourCodex project visual 2" loading="lazy">
+                  </article>
+                  <div class="device-stage">
+                    <img class="device-laptop" src="images/projets/yourcodex1.png" alt="Emploi du temps conçu chez YourCodex" width="1366" height="768" loading="lazy">
+                    <img class="device-laptop" src="images/projets/yourcodex2.png" alt="Gestion des réservations conçue chez YourCodex" width="1366" height="768" loading="lazy">
                   </div>
                 </div>
 
-                <article class="project-card pinned-project pinned-text-card">
-                  <div class="project-layout">
-                    <div>
-                      <div class="project-head">
-                        <div class="project-brand">
-                          <img class="project-brand-logo" src="images/epicery_logo.png" alt="Epicery logo" loading="lazy">
-                          <h3>Epicery</h3>
+                <div class="pinned-cluster showcase epicery-cluster">
+                  <article class="project-card pinned-project pinned-text-card">
+                    <div class="project-layout">
+                      <div>
+                        <div class="project-head">
+                          <div class="project-brand">
+                            <img class="project-brand-logo" src="images/epicery_logo.png" alt="Epicery logo" loading="lazy">
+                            <h3>Epicery</h3>
+                          </div>
+                          <span class="project-year">2022-2024</span>
                         </div>
-                        <span class="project-year">2022-2024</span>
+                        <p class="project-summary fr">Plateforme pour faire ses courses alimentaires en ligne, chez des commerçants.</p>
+                        <p class="project-summary eng">A platform for buying fresh food online from local shops.</p>
                       </div>
-                      <p class="project-summary fr">Plateforme pour faire ses courses alimentaires en ligne, chez des commerçants.</p>
-                      <p class="project-summary eng">A platform for buying fresh food online from local shops.</p>
                     </div>
-                  </div>
-                </article>
-                <div class="project-outside-gallery" data-project="epicery">
-                  <div class="project-shot">
-                    <img src="images/timeline/epicery.png" alt="Epicery app interface" loading="lazy">
-                  </div>
-                  <div class="project-shot">
-                    <img src="images/projets/epicery_pc.png" alt="Epicery desktop visual" loading="lazy">
+                  </article>
+                  <div class="device-stage">
+                    <img class="device-laptop" src="images/projets/epicery_pc.png" alt="Epicery sur ordinateur" width="1366" height="768" loading="lazy">
+                    <img class="device-phone" src="images/timeline/epicery.png" alt="Epicery sur téléphone" width="389" height="498" loading="lazy">
                   </div>
                 </div>
 
-                <div class="pinned-cluster tandem-cluster">
-                  <article class="project-card pinned-project pinned-text-card mini">
+                <div class="pinned-cluster showcase tandem-cluster">
+                  <article class="project-card pinned-project pinned-text-card">
                     <div class="project-layout">
                       <div>
                         <div class="project-head">
@@ -1131,13 +1120,10 @@
                       </div>
                     </div>
                   </article>
-                  <div class="project-outside-gallery tandem-gallery" data-project="tandem">
-                    <div class="project-shot td-shot-1">
-                      <img src="images/tandem/conversation_socket.gif" alt="Tandem real-time conversation" loading="lazy">
-                    </div>
-                    <div class="project-shot td-shot-2">
-                      <img src="images/projets/tandem_activites.png" alt="Tandem activities" loading="lazy">
-                    </div>
+                  <div class="device-stage">
+                    <img class="device-laptop" src="images/projets/tandem_activites.png" alt="Tandem, les activités" width="1366" height="768" loading="lazy">
+                    <img class="device-chat" src="images/tandem/conversation_socket.gif" alt="Tandem, conversation en direct" width="1270" height="922" loading="lazy">
+                    <img class="device-phones" src="images/projets/tandem_bg.png" alt="Tandem sur téléphone" width="511" height="764" loading="lazy">
                   </div>
                 </div>
 
@@ -1156,7 +1142,7 @@
                   </div>
                   <p class="project-summary fr">Jeu de tir inspiré de Star Fox, imaginé et réalisé en un mois : gameplay, comportement des ennemis, interface et direction visuelle autour de l'univers de Porco Rosso.</p>
                   <p class="project-summary eng">A Star Fox-inspired shooter, imagined and made in one month: gameplay, enemy behavior, interface, and visual direction around the world of Porco Rosso.</p>
-                  <div class="project-gallery">
+                  <div class="project-gallery fill">
                     <img src="images/starpig/screen1.png" alt="Starpig gameplay screenshot 1" loading="lazy">
                     <img src="images/starpig/screen2.png" alt="Starpig gameplay screenshot 2" loading="lazy">
                   </div>
@@ -1245,7 +1231,7 @@
                   </div>
                   <p class="project-summary fr">Série de prototypes pour explorer le game design : mécaniques de jeu, conception de niveaux et mise en scène.</p>
                   <p class="project-summary eng">A series of prototypes exploring game design: game mechanics, level design, and scene composition.</p>
-                  <div class="project-gallery">
+                  <div class="project-gallery fill">
                     <img src="images/timeline/2017-jeuvideo.png" alt="Unreal prototype screenshot" loading="lazy">
                     <img src="images/timeline/2017-jeuvideo1.png" alt="Unreal gameplay scene" loading="lazy">
                   </div>
