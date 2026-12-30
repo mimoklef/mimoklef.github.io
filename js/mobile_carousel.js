@@ -1,8 +1,5 @@
-// Sur mobile, les cartes postales de Lumos Culturae défilent en boucle, au doigt ou toutes seules
-(function () {
-  const track = document.querySelector(".lumos-postcards");
-  if (!track || !window.PointerEvent) return;
-
+// Sur mobile, les éléments d'un bloc .mobile-carousel défilent en boucle, au doigt ou tout seuls
+if (window.PointerEvent) document.querySelectorAll(".mobile-carousel").forEach((track) => {
   const cards = Array.from(track.children);
   const mobile = window.matchMedia("(max-width: 640px)");
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -12,7 +9,7 @@
   let total = 0;
   let width = 0;
   let position = 0;
-  let index = 0;
+  let index = Number(track.dataset.start) || 0;
   let animation = null;
   let auto = null;
   let onScreen = false;
@@ -135,4 +132,4 @@
       schedule();
     }, { threshold: 0.4 }).observe(track);
   }
-})();
+});

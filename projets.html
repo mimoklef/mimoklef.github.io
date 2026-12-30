@@ -717,6 +717,8 @@
             #content .codeami-cluster .device-phones { width: 44%; position: relative; z-index: 1; }
             #content .codeami-cluster .device-laptop { width: 64%; margin-left: -8%; }
 
+            #content .device-stage .device-tile { display: none; }
+
             #content .device-wall {
               display: block;
               width: calc(100% + 24px);
@@ -1096,14 +1098,11 @@
                 flex-wrap: wrap;
               }
 
-              #content .codeami-cluster .device-stage,
               #content .yourcodex-cluster .device-stage {
                 flex-direction: column;
               }
 
-              #content .codeami-cluster .device-phones { width: 84%; }
-              #content .codeami-cluster .device-laptop { width: 106%; margin: 10px 0 0; }
-              #content .device-wall { aspect-ratio: 4 / 3; }
+              #content .codeami-cluster .device-wall { display: none; }
 
               #content .yourcodex-cluster .device-laptop { width: 100%; }
               #content .yourcodex-cluster .device-laptop:first-child { margin-bottom: 0; }
@@ -1111,21 +1110,6 @@
 
               #content .epicery-cluster .device-laptop { width: 86%; }
               #content .epicery-cluster .device-phone { width: 48%; margin-left: -34%; }
-
-              #content .tandem-cluster .device-stage { flex-direction: column; padding: 0 0 26px; }
-              #content .tandem-cluster .device-laptop { width: 112%; max-width: none; margin-top: -24%; position: relative; z-index: 1; }
-              #content .tandem-cluster .device-chat { width: 78%; margin: -10px 0 0; z-index: 2; }
-              /* Haut de l'image caché sous la carte, bas caché derrière l'ordinateur */
-              #content .tandem-cluster .device-phones,
-              #content .tandem-cluster .device-phones:hover {
-                position: relative;
-                inset: auto;
-                order: -1;
-                width: 78%;
-                height: auto;
-                margin: -24px 0 0;
-                transform: none;
-              }
 
               #content .game-poster-cta {
                 bottom: 12px;
@@ -1168,9 +1152,10 @@
                 flex-basis: 62%;
               }
 
-              /* Carrousel sans fin (js/lumos_carousel.js) */
-              #content .lumos-postcards.is-carousel {
+              /* Carrousels sans fin (js/mobile_carousel.js) */
+              #content .mobile-carousel.is-carousel {
                 position: relative;
+                display: flex;
                 flex-wrap: nowrap;
                 justify-content: flex-start;
                 align-items: center;
@@ -1182,6 +1167,53 @@
                 user-select: none;
                 -webkit-user-select: none;
                 cursor: grab;
+              }
+
+              /* Les maquettes occupent toute la largeur du panneau */
+              #content .device-stage.is-carousel {
+                gap: 22px;
+                height: 104vw;
+                max-width: none;
+                margin: 0 -12px;
+                padding: 0;
+              }
+
+              #content .device-stage.is-carousel img,
+              #content .device-stage.is-carousel img:hover {
+                position: relative;
+                inset: auto;
+                z-index: auto;
+                flex: 0 0 auto;
+                width: 84%;
+                height: auto;
+                margin: 0;
+                transform: translateX(var(--x, 0px));
+                transition: none;
+                will-change: transform;
+                pointer-events: none;
+              }
+
+              #content .device-stage.is-carousel img.device-laptop { width: 102%; }
+              #content .codeami-cluster .is-carousel img.device-phones { width: 92%; }
+
+              #content .codeami-cluster .is-carousel img.device-tile {
+                display: block;
+                width: 74%;
+                height: 88%;
+                object-fit: cover;
+                border-radius: 18px;
+                filter: none;
+                box-shadow: 0 12px 26px rgba(40, 50, 90, 0.28);
+              }
+
+              /* Les téléphones Tandem traversent le panneau de haut en bas */
+              #content .tandem-cluster .device-stage.is-carousel { margin-top: -22px; }
+              #content .tandem-cluster .is-carousel img.device-phones { width: 78%; filter: none; }
+
+              #content .tandem-cluster .is-carousel img.device-chat {
+                border-radius: 14px;
+                filter: none;
+                box-shadow: 0 12px 26px rgba(20, 60, 80, 0.3);
               }
 
               #content .is-carousel .lumos-postcard {
@@ -1238,7 +1270,7 @@
                     <source media="(max-width: 640px)" srcset="images/projets/lumos/carre.webp" width="800" height="800">
                     <img src="images/projets/lumos/banniere.webp" alt="Lumos Culturae - Trois siècles de Montbéliard sur une carte, de Cassini au plan IGN actuel" width="1600" height="900" loading="lazy">
                   </picture>
-                  <div class="lumos-postcards" data-project="lumos-culturae">
+                  <div class="lumos-postcards mobile-carousel" data-project="lumos-culturae">
                     <figure class="lumos-postcard" style="--ratio: 1.778; --r: -1.5deg;">
                       <video src="images/projets/lumos/gare.mp4" poster="images/projets/lumos/gare.webp" autoplay muted loop playsinline preload="metadata" aria-label="La gare, vers 1908"></video>
                       <figcaption><span class="fr">La gare, vers 1908</span><span class="eng">The train station, circa 1908</span></figcaption>
@@ -1333,9 +1365,10 @@
                       </div>
                     </div>
                   </article>
-                  <div class="device-stage">
+                  <div class="device-stage mobile-carousel">
                     <img class="device-phones" src="images/projets/codeami_title.png" alt="CodeAmi sur téléphone" width="991" height="871" loading="lazy">
                     <img class="device-laptop" src="images/projets/codami_partie.png" alt="CodeAmi, les parties sur ordinateur" width="1366" height="768" loading="lazy">
+                    <img class="device-tile" src="images/projets/codeami_bg.png" alt="" width="1366" height="768" loading="lazy">
                   </div>
                   <img class="device-wall" src="images/projets/codeami_bg.png" alt="Écrans mobiles de CodeAmi" width="1366" height="768" loading="lazy">
                 </div>
@@ -1400,7 +1433,7 @@
                       </div>
                     </div>
                   </article>
-                  <div class="device-stage">
+                  <div class="device-stage mobile-carousel" data-start="2">
                     <img class="device-laptop" src="images/projets/tandem_activites.png" alt="Tandem, les activités" width="1366" height="768" loading="lazy">
                     <img class="device-chat" src="images/tandem/conversation_socket.gif" alt="Tandem, conversation en direct" width="1270" height="922" loading="lazy">
                     <img class="device-phones" src="images/projets/tandem_bg.png" alt="Tandem sur téléphone" width="511" height="764" loading="lazy">
@@ -1511,7 +1544,7 @@
 
       <script src="js/main.js"></script>
       <script src="js/starpig_looping.js"></script>
-      <script src="js/lumos_carousel.js"></script>
+      <script src="js/mobile_carousel.js"></script>
 
     </div>
 
